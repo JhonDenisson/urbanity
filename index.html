@@ -1,0 +1,1914 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>URBANITY — Consultoria em Intermediações Imobiliárias</title>
+  <meta name="description" content="Consultoria especializada em intermediações imobiliárias para operações de varejo, atacado, serviços e franquias. Comercialização de espaços em shoppings centers e centros comerciais.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* ═══════════════════════════════════════════
+       CSS VARIABLES & RESET
+    ═══════════════════════════════════════════ */
+    :root {
+      --bg-primary: #080B12;
+      --bg-secondary: #0D1219;
+      --bg-card: #111821;
+      --bg-card-hover: #161E2A;
+      --gold: #C8A96E;
+      --gold-light: #DBBF8A;
+      --gold-dark: #9E8354;
+      --cream: #F5F0EB;
+      --cream-muted: #BFB8AE;
+      --text-primary: #EEEAE5;
+      --text-secondary: #8A8A8E;
+      --text-muted: #555960;
+      --border: rgba(200, 169, 110, 0.12);
+      --border-hover: rgba(200, 169, 110, 0.3);
+      --glow: rgba(200, 169, 110, 0.06);
+
+      --font-display: 'Bebas Neue', sans-serif;
+      --font-serif: 'Cormorant', serif;
+      --font-body: 'Outfit', sans-serif;
+
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scrollbar-width: thin;
+      scrollbar-color: var(--gold-dark) var(--bg-primary);
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    ::selection {
+      background: var(--gold);
+      color: var(--bg-primary);
+    }
+
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    button { border: none; background: none; cursor: pointer; font-family: inherit; }
+    ul { list-style: none; }
+
+    /* ═══════════════════════════════════════════
+       NOISE TEXTURE OVERLAY
+    ═══════════════════════════════════════════ */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 256px;
+    }
+
+    /* ═══════════════════════════════════════════
+       CUSTOM CURSOR (desktop only)
+    ═══════════════════════════════════════════ */
+    @media (hover: hover) {
+      .cursor-dot {
+        position: fixed;
+        width: 8px; height: 8px;
+        background: var(--gold);
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 10000;
+        transition: transform 0.15s var(--ease-out-expo), opacity 0.3s;
+        transform: translate(-50%, -50%);
+        mix-blend-mode: difference;
+      }
+      .cursor-ring {
+        position: fixed;
+        width: 40px; height: 40px;
+        border: 1px solid var(--gold);
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 10000;
+        transition: transform 0.4s var(--ease-out-expo), opacity 0.3s, width 0.3s, height 0.3s, border-color 0.3s;
+        transform: translate(-50%, -50%);
+        opacity: 0.4;
+      }
+      .cursor-ring.hover {
+        width: 60px; height: 60px;
+        border-color: var(--gold-light);
+        opacity: 0.7;
+      }
+    }
+
+    /* ═══════════════════════════════════════════
+       NAVIGATION
+    ═══════════════════════════════════════════ */
+    .nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 1.5rem 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.5s, backdrop-filter 0.5s, padding 0.4s;
+    }
+
+    .nav.scrolled {
+      background: rgba(8, 11, 18, 0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      padding: 1rem 3rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      letter-spacing: 0.25em;
+      color: var(--gold);
+      position: relative;
+    }
+
+    .nav-logo span {
+      color: var(--text-primary);
+      font-size: 0.5em;
+      letter-spacing: 0.4em;
+      display: block;
+      margin-top: -4px;
+      font-family: var(--font-body);
+      font-weight: 300;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      transition: color 0.3s;
+      font-weight: 400;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    .nav-cta {
+      font-size: 0.75rem !important;
+      letter-spacing: 0.15em !important;
+      text-transform: uppercase;
+      color: var(--gold) !important;
+      border: 1px solid var(--gold);
+      padding: 0.65rem 1.8rem;
+      transition: all 0.4s var(--ease-out-expo) !important;
+    }
+
+    .nav-cta:hover {
+      background: var(--gold) !important;
+      color: var(--bg-primary) !important;
+    }
+
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 5px;
+    }
+
+    .nav-hamburger span {
+      width: 28px;
+      height: 1.5px;
+      background: var(--gold);
+      transition: all 0.3s;
+    }
+
+    /* ═══════════════════════════════════════════
+       MOBILE MENU
+    ═══════════════════════════════════════════ */
+    .mobile-menu {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(8, 11, 18, 0.97);
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.5s;
+    }
+
+    .mobile-menu.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .mobile-menu a {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      letter-spacing: 0.2em;
+      color: var(--text-secondary);
+      transition: color 0.3s;
+    }
+
+    .mobile-menu a:hover {
+      color: var(--gold);
+    }
+
+    /* ═══════════════════════════════════════════
+       HERO SECTION
+    ═══════════════════════════════════════════ */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    /* Architectural grid background */
+    .hero-bg::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(200,169,110,0.03) 1px, transparent 1px),
+        linear-gradient(0deg, rgba(200,169,110,0.03) 1px, transparent 1px);
+      background-size: 80px 80px;
+      mask-image: radial-gradient(ellipse 70% 60% at 50% 50%, black 20%, transparent 70%);
+      -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 50%, black 20%, transparent 70%);
+    }
+
+    /* Ambient glow */
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      top: -20%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 120%;
+      height: 60%;
+      background: radial-gradient(ellipse, rgba(200,169,110,0.06) 0%, transparent 70%);
+    }
+
+    /* Floating architectural lines */
+    .hero-line {
+      position: absolute;
+      background: linear-gradient(180deg, transparent, var(--gold), transparent);
+      opacity: 0.08;
+      z-index: 1;
+    }
+
+    .hero-line:nth-child(1) {
+      width: 1px; height: 40vh;
+      left: 15%; top: 10%;
+      animation: lineFloat 8s ease-in-out infinite;
+    }
+    .hero-line:nth-child(2) {
+      width: 1px; height: 30vh;
+      right: 20%; top: 20%;
+      animation: lineFloat 10s ease-in-out infinite reverse;
+    }
+    .hero-line:nth-child(3) {
+      width: 25vw; height: 1px;
+      left: 5%; bottom: 25%;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      animation: lineFloat 12s ease-in-out infinite;
+    }
+
+    @keyframes lineFloat {
+      0%, 100% { opacity: 0.04; transform: translateY(0); }
+      50% { opacity: 0.1; transform: translateY(-15px); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      max-width: 1100px;
+      padding: 0 2rem;
+    }
+
+    .hero-eyebrow {
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      letter-spacing: 0.5em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 2rem;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 1s var(--ease-out-expo) 0.3s forwards;
+    }
+
+    .hero-eyebrow::before,
+    .hero-eyebrow::after {
+      content: '—';
+      margin: 0 1rem;
+      color: var(--gold-dark);
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(4rem, 12vw, 10rem);
+      line-height: 0.9;
+      letter-spacing: 0.08em;
+      color: var(--text-primary);
+      margin-bottom: 0.5rem;
+      opacity: 0;
+      transform: translateY(40px);
+      animation: fadeUp 1.2s var(--ease-out-expo) 0.5s forwards;
+    }
+
+    .hero-title .gold {
+      color: var(--gold);
+      display: block;
+      font-size: 0.35em;
+      letter-spacing: 0.3em;
+      margin-top: 0.5rem;
+      font-family: var(--font-body);
+      font-weight: 300;
+    }
+
+    .hero-subtitle {
+      font-family: var(--font-serif);
+      font-size: clamp(1.1rem, 2.2vw, 1.6rem);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--cream-muted);
+      max-width: 650px;
+      margin: 2rem auto 0;
+      line-height: 1.6;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeUp 1s var(--ease-out-expo) 0.8s forwards;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 1.5rem;
+      justify-content: center;
+      align-items: center;
+      margin-top: 3rem;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeUp 1s var(--ease-out-expo) 1.1s forwards;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      padding: 1rem 2.5rem;
+      background: var(--gold);
+      color: var(--bg-primary);
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-weight: 500;
+      transition: all 0.4s var(--ease-out-expo);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--gold-light);
+      transform: translateX(-101%);
+      transition: transform 0.5s var(--ease-out-expo);
+    }
+
+    .btn-primary:hover::before {
+      transform: translateX(0);
+    }
+
+    .btn-primary span { position: relative; z-index: 1; }
+    .btn-primary svg { position: relative; z-index: 1; }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(200, 169, 110, 0.25);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      padding: 1rem 2.5rem;
+      border: 1px solid var(--border-hover);
+      color: var(--cream);
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-weight: 400;
+      transition: all 0.4s var(--ease-out-expo);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 3rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.8rem;
+      opacity: 0;
+      animation: fadeUp 1s var(--ease-out-expo) 1.5s forwards;
+    }
+
+    .hero-scroll span {
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 50px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.3; transform: scaleY(1); }
+      50% { opacity: 0.8; transform: scaleY(1.3); transform-origin: top; }
+    }
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ═══════════════════════════════════════════
+       SECTION COMMONS
+    ═══════════════════════════════════════════ */
+    .section {
+      padding: 8rem 3rem;
+      position: relative;
+    }
+
+    .section-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 500;
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      letter-spacing: 0.06em;
+      line-height: 1;
+      color: var(--text-primary);
+      margin-bottom: 1.5rem;
+    }
+
+    .section-desc {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      font-weight: 300;
+      line-height: 1.7;
+      color: var(--cream-muted);
+      max-width: 550px;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s var(--ease-out-expo), transform 0.8s var(--ease-out-expo);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .divider {
+      width: 60px;
+      height: 1px;
+      background: var(--gold);
+      margin: 3rem 0;
+      opacity: 0.4;
+    }
+
+    /* ═══════════════════════════════════════════
+       ABOUT SECTION
+    ═══════════════════════════════════════════ */
+    .about {
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .about-visual {
+      position: relative;
+      height: 500px;
+    }
+
+    .about-visual-box {
+      position: absolute;
+      border: 1px solid var(--border-hover);
+      transition: all 0.6s var(--ease-out-expo);
+    }
+
+    .about-visual-box:nth-child(1) {
+      width: 70%;
+      height: 70%;
+      top: 0; left: 0;
+      background: linear-gradient(135deg, var(--bg-card), var(--bg-card-hover));
+    }
+
+    .about-visual-box:nth-child(2) {
+      width: 60%;
+      height: 60%;
+      bottom: 0; right: 0;
+      background: linear-gradient(135deg, rgba(200,169,110,0.05), rgba(200,169,110,0.02));
+      border-color: var(--gold-dark);
+    }
+
+    .about-visual-icon {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 120px;
+      height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .about-visual-icon svg {
+      width: 80px;
+      height: 80px;
+      stroke: var(--gold);
+      stroke-width: 0.5;
+      fill: none;
+    }
+
+    .about-text .section-desc {
+      max-width: 100%;
+    }
+
+    .about-features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .about-feature {
+      padding: 1.5rem;
+      border: 1px solid var(--border);
+      transition: all 0.4s var(--ease-out-expo);
+    }
+
+    .about-feature:hover {
+      border-color: var(--border-hover);
+      background: var(--glow);
+    }
+
+    .about-feature h4 {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+
+    .about-feature p {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* ═══════════════════════════════════════════
+       SEGMENTS SECTION (Property Types)
+    ═══════════════════════════════════════════ */
+    .segments-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .segments-header .section-desc {
+      margin: 0 auto;
+      max-width: 600px;
+    }
+
+    .segments-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--border);
+    }
+
+    .segment-card {
+      background: var(--bg-primary);
+      padding: 2.5rem 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.5s var(--ease-out-expo);
+      cursor: default;
+      display: flex;
+      flex-direction: column;
+      min-height: 280px;
+    }
+
+    .segment-card::before {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 0;
+      background: linear-gradient(to top, rgba(200,169,110,0.08), transparent);
+      transition: height 0.6s var(--ease-out-expo);
+    }
+
+    .segment-card:hover::before {
+      height: 100%;
+    }
+
+    .segment-card:hover {
+      background: var(--bg-card);
+    }
+
+    .segment-number {
+      font-family: var(--font-display);
+      font-size: 3rem;
+      color: var(--gold);
+      opacity: 0.15;
+      line-height: 1;
+      margin-bottom: 1.5rem;
+      transition: opacity 0.4s;
+    }
+
+    .segment-card:hover .segment-number {
+      opacity: 0.35;
+    }
+
+    .segment-icon {
+      width: 36px;
+      height: 36px;
+      margin-bottom: 1.2rem;
+    }
+
+    .segment-icon svg {
+      width: 100%;
+      height: 100%;
+      stroke: var(--gold);
+      stroke-width: 1.2;
+      fill: none;
+    }
+
+    .segment-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      letter-spacing: 0.08em;
+      color: var(--text-primary);
+      margin-bottom: 0.8rem;
+      transition: color 0.3s;
+    }
+
+    .segment-card:hover h3 {
+      color: var(--gold);
+    }
+
+    .segment-card p {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+      margin-top: auto;
+    }
+
+    /* ═══════════════════════════════════════════
+       STATS SECTION
+    ═══════════════════════════════════════════ */
+    .stats {
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .stats-inner {
+      display: flex;
+      align-items: stretch;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .stats-left {
+      flex: 1;
+      padding-right: 4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .stats-left .section-title {
+      font-size: clamp(2rem, 4vw, 3.5rem);
+    }
+
+    .stats-right {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--border);
+    }
+
+    .stat-card {
+      background: var(--bg-secondary);
+      padding: 3rem 2.5rem;
+      position: relative;
+      transition: all 0.4s var(--ease-out-expo);
+    }
+
+    .stat-card:hover {
+      background: var(--bg-card);
+    }
+
+    .stat-number {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 4vw, 3.5rem);
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-number .counter {
+      display: inline-block;
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      font-weight: 400;
+    }
+
+    .stat-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 2.5rem;
+      right: 2.5rem;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+
+    .stat-card:hover::after {
+      opacity: 0.3;
+    }
+
+    /* ═══════════════════════════════════════════
+       SERVICES SECTION
+    ═══════════════════════════════════════════ */
+    .services-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 4rem;
+      gap: 2rem;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    .service-card {
+      padding: 2.5rem;
+      border: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+      transition: all 0.5s var(--ease-out-expo);
+      group: true;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.6s var(--ease-out-expo);
+    }
+
+    .service-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .service-card:hover {
+      border-color: var(--border-hover);
+      background: var(--bg-card);
+      transform: translateY(-4px);
+    }
+
+    .service-icon {
+      width: 48px;
+      height: 48px;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border);
+      transition: all 0.4s;
+    }
+
+    .service-card:hover .service-icon {
+      border-color: var(--gold);
+      background: rgba(200,169,110,0.05);
+    }
+
+    .service-icon svg {
+      width: 22px;
+      height: 22px;
+      stroke: var(--gold);
+      stroke-width: 1.5;
+      fill: none;
+    }
+
+    .service-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      letter-spacing: 0.08em;
+      color: var(--text-primary);
+      margin-bottom: 1rem;
+      transition: color 0.3s;
+    }
+
+    .service-card:hover h3 {
+      color: var(--gold);
+    }
+
+    .service-card p {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    /* ═══════════════════════════════════════════
+       MARQUEE BANNER
+    ═══════════════════════════════════════════ */
+    .marquee-section {
+      padding: 3rem 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+      background: var(--bg-secondary);
+    }
+
+    .marquee {
+      display: flex;
+      animation: marquee 30s linear infinite;
+      width: max-content;
+    }
+
+    .marquee-item {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5vw, 4rem);
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      white-space: nowrap;
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      transition: color 0.4s;
+    }
+
+    .marquee-item:hover {
+      color: var(--gold);
+    }
+
+    .marquee-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--gold);
+      border-radius: 50%;
+      opacity: 0.4;
+      flex-shrink: 0;
+    }
+
+    @keyframes marquee {
+      to { transform: translateX(-50%); }
+    }
+
+    /* ═══════════════════════════════════════════
+       CTA / CONTACT SECTION
+    ═══════════════════════════════════════════ */
+    .cta-section {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-bg-pattern {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(200,169,110,0.02) 1px, transparent 1px),
+        linear-gradient(0deg, rgba(200,169,110,0.02) 1px, transparent 1px);
+      background-size: 60px 60px;
+      opacity: 0.5;
+    }
+
+    .cta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .cta-left .section-title {
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+    }
+
+    .cta-emphasis {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      font-style: italic;
+      font-weight: 300;
+      color: var(--gold);
+      margin: 2rem 0;
+      line-height: 1.5;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .form-group {
+      position: relative;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-bottom: 0.6rem;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.9rem 1rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      transition: all 0.3s;
+      outline: none;
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .form-group select {
+      appearance: none;
+      cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23C8A96E' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      padding-right: 2.5rem;
+    }
+
+    .form-group select option {
+      background: var(--bg-card);
+      color: var(--text-primary);
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 1px rgba(200, 169, 110, 0.1);
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: var(--text-muted);
+    }
+
+    .form-submit {
+      margin-top: 0.5rem;
+    }
+
+    .form-submit .btn-primary {
+      width: 100%;
+      justify-content: center;
+      padding: 1.2rem;
+    }
+
+    /* ═══════════════════════════════════════════
+       FOOTER
+    ═══════════════════════════════════════════ */
+    .footer {
+      padding: 4rem 3rem 2rem;
+      border-top: 1px solid var(--border);
+      background: var(--bg-secondary);
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 3rem;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-brand {
+      max-width: 300px;
+    }
+
+    .footer-logo {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      letter-spacing: 0.25em;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    .footer-brand p {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    .footer-links-group {
+      display: flex;
+      gap: 5rem;
+    }
+
+    .footer-col h4 {
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      letter-spacing: 0.15em;
+      color: var(--text-primary);
+      margin-bottom: 1.2rem;
+    }
+
+    .footer-col a {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.7rem;
+      transition: color 0.3s;
+    }
+
+    .footer-col a:hover {
+      color: var(--gold);
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-bottom p {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .footer-social a {
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s;
+    }
+
+    .footer-social a:hover {
+      border-color: var(--gold);
+      background: rgba(200,169,110,0.05);
+    }
+
+    .footer-social svg {
+      width: 16px;
+      height: 16px;
+      stroke: var(--text-secondary);
+      stroke-width: 1.5;
+      fill: none;
+      transition: stroke 0.3s;
+    }
+
+    .footer-social a:hover svg {
+      stroke: var(--gold);
+    }
+
+    /* ═══════════════════════════════════════════
+       RESPONSIVE
+    ═══════════════════════════════════════════ */
+    @media (max-width: 1024px) {
+      .section { padding: 5rem 2rem; }
+      .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .about-visual { height: 350px; }
+      .segments-grid { grid-template-columns: repeat(2, 1fr); }
+      .stats-inner { flex-direction: column; gap: 3rem; }
+      .stats-left { padding-right: 0; }
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .cta-grid { grid-template-columns: 1fr; gap: 3rem; }
+    }
+
+    @media (max-width: 768px) {
+      .nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      .nav-hamburger { display: flex; }
+      .section { padding: 4rem 1.5rem; }
+      .hero-content { padding: 0 1.5rem; }
+      .hero-scroll { display: none; }
+      .segments-grid { grid-template-columns: 1fr; }
+      .segment-card { min-height: auto; }
+      .stats-right { grid-template-columns: 1fr; }
+      .services-grid { grid-template-columns: 1fr; }
+      .services-header { flex-direction: column; align-items: flex-start; }
+      .form-row { grid-template-columns: 1fr; }
+      .about-features { grid-template-columns: 1fr; }
+      .about-visual { height: 250px; }
+      .footer-top { flex-direction: column; }
+      .footer-links-group { gap: 3rem; flex-wrap: wrap; }
+    }
+
+    @media (max-width: 480px) {
+      .hero-title { font-size: 3rem; }
+      .hero-ctas { flex-direction: column; }
+      .btn-primary, .btn-outline { width: 100%; justify-content: center; }
+    }
+
+    /* ═══════════════════════════════════════════
+       WHATSAPP BUTTON
+    ═══════════════════════════════════════════ */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      z-index: 998;
+      width: 56px;
+      height: 56px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 20px rgba(37, 211, 102, 0.3);
+      transition: all 0.3s var(--ease-out-expo);
+      animation: fadeUp 1s var(--ease-out-expo) 2s both;
+    }
+
+    .whatsapp-float:hover {
+      transform: scale(1.1) translateY(-2px);
+      box-shadow: 0 6px 25px rgba(37, 211, 102, 0.4);
+    }
+
+    .whatsapp-float svg {
+      width: 28px;
+      height: 28px;
+      fill: white;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Custom Cursor -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- Navigation -->
+  <nav class="nav" id="nav">
+    <a href="#" class="nav-logo">
+      URBANITY
+      <span>Real Estate</span>
+    </a>
+    <div class="nav-links">
+      <a href="#sobre">Sobre</a>
+      <a href="#segmentos">Segmentos</a>
+      <a href="#servicos">Servi&ccedil;os</a>
+      <a href="#contato" class="nav-cta">Fale Conosco</a>
+    </div>
+    <div class="nav-hamburger" id="hamburger" aria-label="Menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#sobre">Sobre</a>
+    <a href="#segmentos">Segmentos</a>
+    <a href="#servicos">Servi&ccedil;os</a>
+    <a href="#contato">Contato</a>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="hero" id="hero">
+    <div class="hero-bg">
+      <div class="hero-line"></div>
+      <div class="hero-line"></div>
+      <div class="hero-line"></div>
+    </div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Consultoria Imobili&aacute;ria Comercial</p>
+      <h1 class="hero-title">
+        URBANITY
+        <span class="gold">Seu Shopping com a For&ccedil;a da Nossa Rede</span>
+      </h1>
+      <p class="hero-subtitle">
+        Foco total em comercializa&ccedil;&atilde;o de espa&ccedil;os comerciais.
+        Conectamos investidores, lojistas e franqueados aos melhores pontos do Brasil.
+      </p>
+      <div class="hero-ctas">
+        <a href="#contato" class="btn-primary">
+          <span>Inicie sua Opera&ccedil;&atilde;o</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </a>
+        <a href="#segmentos" class="btn-outline">
+          <span>Conhe&ccedil;a os Segmentos</span>
+        </a>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <span>Explore</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="section about" id="sobre">
+    <div class="section-inner">
+      <div class="about-grid">
+        <div class="about-visual reveal">
+          <div class="about-visual-box"></div>
+          <div class="about-visual-box"></div>
+          <div class="about-visual-icon">
+            <svg viewBox="0 0 100 100">
+              <rect x="10" y="30" width="30" height="60" rx="1"/>
+              <rect x="45" y="15" width="25" height="75" rx="1"/>
+              <rect x="75" y="40" width="18" height="50" rx="1"/>
+              <line x1="10" y1="90" x2="93" y2="90"/>
+              <line x1="15" y1="45" x2="35" y2="45"/>
+              <line x1="15" y1="55" x2="35" y2="55"/>
+              <line x1="15" y1="65" x2="35" y2="65"/>
+              <line x1="50" y1="30" x2="65" y2="30"/>
+              <line x1="50" y1="40" x2="65" y2="40"/>
+              <line x1="50" y1="50" x2="65" y2="50"/>
+              <line x1="50" y1="60" x2="65" y2="60"/>
+              <line x1="80" y1="55" x2="88" y2="55"/>
+              <line x1="80" y1="65" x2="88" y2="65"/>
+            </svg>
+          </div>
+        </div>
+        <div class="about-text reveal" style="transition-delay: 0.2s;">
+          <span class="section-label">Quem Somos</span>
+          <h2 class="section-title">ESPECIALISTAS EM<br>ESPA&Ccedil;OS COMERCIAIS</h2>
+          <div class="divider"></div>
+          <p class="section-desc">
+            A Urbanity &eacute; uma consultoria especializada em intermedia&ccedil;&otilde;es imobili&aacute;rias
+            para opera&ccedil;&otilde;es de <strong style="color:var(--gold)">Varejo, Atacado, Servi&ccedil;os e Franquias</strong>.
+            Com atua&ccedil;&atilde;o nacional, desenvolvemos e geramos neg&oacute;cios para investidores,
+            conectando marcas aos espa&ccedil;os comerciais mais estrat&eacute;gicos do pa&iacute;s.
+          </p>
+          <div class="about-features">
+            <div class="about-feature">
+              <h4>ATUA&Ccedil;&Atilde;O NACIONAL</h4>
+              <p>Presen&ccedil;a em todas as regi&otilde;es do Brasil com rede de parceiros locais.</p>
+            </div>
+            <div class="about-feature">
+              <h4>FOCO EM RESULTADOS</h4>
+              <p>Estrat&eacute;gias direcionadas para maximizar a comercializa&ccedil;&atilde;o.</p>
+            </div>
+            <div class="about-feature">
+              <h4>REDE DE CONTATOS</h4>
+              <p>Acesso direto a investidores, lojistas e administradoras.</p>
+            </div>
+            <div class="about-feature">
+              <h4>INTELIG&Ecirc;NCIA DE MERCADO</h4>
+              <p>An&aacute;lise de dados e tend&ecirc;ncias do mercado imobili&aacute;rio comercial.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Marquee Banner -->
+  <div class="marquee-section">
+    <div class="marquee">
+      <div class="marquee-item">SHOPPING CENTERS <span class="marquee-dot"></span></div>
+      <div class="marquee-item">STRIP MALLS <span class="marquee-dot"></span></div>
+      <div class="marquee-item">GALERIAS <span class="marquee-dot"></span></div>
+      <div class="marquee-item">HIPERMERCADOS <span class="marquee-dot"></span></div>
+      <div class="marquee-item">CENTROS COMERCIAIS <span class="marquee-dot"></span></div>
+      <div class="marquee-item">AEROPORTOS <span class="marquee-dot"></span></div>
+      <div class="marquee-item">MIXED-USE <span class="marquee-dot"></span></div>
+      <div class="marquee-item">PONTOS EM RUAS <span class="marquee-dot"></span></div>
+      <!-- Duplicated for seamless loop -->
+      <div class="marquee-item">SHOPPING CENTERS <span class="marquee-dot"></span></div>
+      <div class="marquee-item">STRIP MALLS <span class="marquee-dot"></span></div>
+      <div class="marquee-item">GALERIAS <span class="marquee-dot"></span></div>
+      <div class="marquee-item">HIPERMERCADOS <span class="marquee-dot"></span></div>
+      <div class="marquee-item">CENTROS COMERCIAIS <span class="marquee-dot"></span></div>
+      <div class="marquee-item">AEROPORTOS <span class="marquee-dot"></span></div>
+      <div class="marquee-item">MIXED-USE <span class="marquee-dot"></span></div>
+      <div class="marquee-item">PONTOS EM RUAS <span class="marquee-dot"></span></div>
+    </div>
+  </div>
+
+  <!-- Segments Section -->
+  <section class="section" id="segmentos">
+    <div class="section-inner">
+      <div class="segments-header reveal">
+        <span class="section-label">Segmentos de Atua&ccedil;&atilde;o</span>
+        <h2 class="section-title">ONDE ATUAMOS</h2>
+        <p class="section-desc">
+          Comercializamos espa&ccedil;os nos principais formatos de empreendimentos
+          comerciais do Brasil, com expertise comprovada em cada segmento.
+        </p>
+      </div>
+      <div class="segments-grid">
+        <div class="segment-card reveal">
+          <span class="segment-number">01</span>
+          <div class="segment-icon">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="9" x2="9" y2="21"/></svg>
+          </div>
+          <h3>SHOPPING CENTERS</h3>
+          <p>Comercializa&ccedil;&atilde;o de lojas, quiosques e espa&ccedil;os de m&iacute;dia em shopping centers de todos os portes.</p>
+        </div>
+        <div class="segment-card reveal" style="transition-delay:0.1s">
+          <span class="segment-number">02</span>
+          <div class="segment-icon">
+            <svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l8-4v18M13 21V3l6 4v14"/><line x1="9" y1="10" x2="9" y2="10.01"/><line x1="9" y1="14" x2="9" y2="14.01"/></svg>
+          </div>
+          <h3>STRIP MALLS</h3>
+          <p>Loca&ccedil;&atilde;o e venda de espa&ccedil;os em centros comerciais abertos com alto fluxo e visibilidade.</p>
+        </div>
+        <div class="segment-card reveal" style="transition-delay:0.2s">
+          <span class="segment-number">03</span>
+          <div class="segment-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          </div>
+          <h3>GALERIAS</h3>
+          <p>Espa&ccedil;os em galerias comerciais urbanas, conectando marcas ao p&uacute;blico local.</p>
+        </div>
+        <div class="segment-card reveal" style="transition-delay:0.3s">
+          <span class="segment-number">04</span>
+          <div class="segment-icon">
+            <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="1"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/><line x1="12" y1="12" x2="12" y2="12.01"/></svg>
+          </div>
+          <h3>HIPERMERCADOS</h3>
+          <p>Opera&ccedil;&otilde;es dentro de grandes redes varejistas com tr&aacute;fego massivo de consumidores.</p>
+        </div>
+        <div class="segment-card reveal" style="transition-delay:0.1s">
+          <span class="segment-number">05</span>
+          <div class="segment-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+          </div>
+          <h3>CENTROS COMERCIAIS</h3>
+          <p>Ampla variedade de espa&ccedil;os em centros comerciais regionais e de bairro.</p>
+        </div>
+        <div class="segment-card reveal" style="transition-delay:0.2s">
+          <span class="segment-number">06</span>
+          <div class="segment-icon">
+            <svg viewBox="0 0 24 24"><path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
+          </div>
+          <h3>AEROPORTOS</h3>
+          <p>Espa&ccedil;os premium em terminais a&eacute;reos com p&uacute;blico qualificado e fluxo constante.</p>
+        </div>
+        <div class="segment-card reveal" style="transition-delay:0.3s">
+          <span class="segment-number">07</span>
+          <div class="segment-icon">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+          </div>
+          <h3>COMPLEXOS MIXED-USE</h3>
+          <p>Empreendimentos multiuso que integram com&eacute;rcio, resid&ecirc;ncia, escrit&oacute;rios e lazer.</p>
+        </div>
+        <div class="segment-card reveal" style="transition-delay:0.4s">
+          <span class="segment-number">08</span>
+          <div class="segment-icon">
+            <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+          <h3>PONTOS EM RUAS</h3>
+          <p>Loca&ccedil;&atilde;o de pontos estrat&eacute;gicos em vias de grande circula&ccedil;&atilde;o e ruas comerciais.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Section -->
+  <section class="section stats" id="numeros">
+    <div class="stats-inner">
+      <div class="stats-left reveal">
+        <span class="section-label">N&uacute;meros que Falam</span>
+        <h2 class="section-title">A FOR&Ccedil;A DA<br>NOSSA REDE</h2>
+        <div class="divider"></div>
+        <p class="section-desc">
+          Nossa trajet&oacute;ria &eacute; marcada por resultados concretos.
+          Cada n&uacute;mero representa rela&ccedil;&otilde;es constru&iacute;das, neg&oacute;cios fechados
+          e espa&ccedil;os que ganharam vida.
+        </p>
+      </div>
+      <div class="stats-right">
+        <div class="stat-card reveal">
+          <div class="stat-number"><span class="counter" data-target="500">0</span>+</div>
+          <p class="stat-label">Espa&ccedil;os Comercializados</p>
+        </div>
+        <div class="stat-card reveal" style="transition-delay:0.1s">
+          <div class="stat-number"><span class="counter" data-target="150">0</span>+</div>
+          <p class="stat-label">Empreendimentos Atendidos</p>
+        </div>
+        <div class="stat-card reveal" style="transition-delay:0.2s">
+          <div class="stat-number"><span class="counter" data-target="27">0</span></div>
+          <p class="stat-label">Estados com Atua&ccedil;&atilde;o</p>
+        </div>
+        <div class="stat-card reveal" style="transition-delay:0.3s">
+          <div class="stat-number"><span class="counter" data-target="200">0</span>+</div>
+          <p class="stat-label">Marcas Parceiras</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section class="section" id="servicos">
+    <div class="section-inner">
+      <div class="services-header reveal">
+        <div>
+          <span class="section-label">O Que Fazemos</span>
+          <h2 class="section-title">NOSSOS SERVI&Ccedil;OS</h2>
+        </div>
+        <p class="section-desc">
+          Solu&ccedil;&otilde;es completas para a comercializa&ccedil;&atilde;o
+          e desenvolvimento de empreendimentos comerciais.
+        </p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card reveal">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+          </div>
+          <h3>COMERCIALIZA&Ccedil;&Atilde;O</h3>
+          <p>Venda e loca&ccedil;&atilde;o de espa&ccedil;os comerciais com estrat&eacute;gias personalizadas para cada empreendimento e p&uacute;blico-alvo.</p>
+        </div>
+        <div class="service-card reveal" style="transition-delay:0.1s">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg>
+          </div>
+          <h3>CONSULTORIA ESTRAT&Eacute;GICA</h3>
+          <p>Planejamento de mix de lojas, an&aacute;lise de mercado, estudos de viabilidade e posicionamento do empreendimento.</p>
+        </div>
+        <div class="service-card reveal" style="transition-delay:0.2s">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+          <h3>INTELIG&Ecirc;NCIA DE MERCADO</h3>
+          <p>An&aacute;lise de dados, mapeamento de concorr&ecirc;ncia, estudos de fluxo e comportamento do consumidor.</p>
+        </div>
+        <div class="service-card reveal" style="transition-delay:0.1s">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+          </div>
+          <h3>RELA&Ccedil;&Atilde;O COM LOJISTAS</h3>
+          <p>Prospec&ccedil;&atilde;o ativa de marcas, franquias e lojistas, garantindo o mix ideal para cada empreendimento.</p>
+        </div>
+        <div class="service-card reveal" style="transition-delay:0.2s">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+          </div>
+          <h3>INTERMEDIA&Ccedil;&Atilde;O DE NEG&Oacute;CIOS</h3>
+          <p>Negocia&ccedil;&atilde;o e intermedia&ccedil;&atilde;o entre propriet&aacute;rios, investidores e operadores do varejo.</p>
+        </div>
+        <div class="service-card reveal" style="transition-delay:0.3s">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+          </div>
+          <h3>DESENVOLVIMENTO DE NEG&Oacute;CIOS</h3>
+          <p>Identifica&ccedil;&atilde;o de oportunidades, gera&ccedil;&atilde;o de leads qualificados e acompanhamento completo do ciclo de vendas.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA / Contact Section -->
+  <section class="section cta-section" id="contato">
+    <div class="cta-bg-pattern"></div>
+    <div class="section-inner">
+      <div class="cta-grid">
+        <div class="cta-left reveal">
+          <span class="section-label">Fale Conosco</span>
+          <h2 class="section-title">VAMOS CRIAR<br>NEG&Oacute;CIOS JUNTOS</h2>
+          <div class="divider"></div>
+          <p class="cta-emphasis">
+            &ldquo;Cada espa&ccedil;o vazio &eacute; uma oportunidade esperando
+            pela estrat&eacute;gia certa.&rdquo;
+          </p>
+          <p class="section-desc">
+            Entre em contato e descubra como a Urbanity pode transformar
+            espa&ccedil;os comerciais em neg&oacute;cios lucrativos para voc&ecirc;.
+          </p>
+        </div>
+        <div class="reveal" style="transition-delay:0.2s">
+          <form class="contact-form" id="contactForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="nome">Nome Completo</label>
+                <input type="text" id="nome" name="nome" placeholder="Seu nome" required>
+              </div>
+              <div class="form-group">
+                <label for="empresa">Empresa</label>
+                <input type="text" id="empresa" name="empresa" placeholder="Nome da empresa">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="email">E-mail</label>
+                <input type="email" id="email" name="email" placeholder="seu@email.com" required>
+              </div>
+              <div class="form-group">
+                <label for="telefone">Telefone</label>
+                <input type="tel" id="telefone" name="telefone" placeholder="(00) 00000-0000">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="interesse">Interesse</label>
+              <select id="interesse" name="interesse">
+                <option value="" disabled selected>Selecione seu interesse</option>
+                <option value="comercializacao">Comercializa&ccedil;&atilde;o de Espa&ccedil;os</option>
+                <option value="consultoria">Consultoria Estrat&eacute;gica</option>
+                <option value="investimento">Investimento Imobili&aacute;rio</option>
+                <option value="franquia">Expans&atilde;o de Franquias</option>
+                <option value="locacao">Loca&ccedil;&atilde;o de Ponto Comercial</option>
+                <option value="outro">Outro</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="mensagem">Mensagem</label>
+              <textarea id="mensagem" name="mensagem" placeholder="Conte-nos sobre seu projeto ou necessidade..."></textarea>
+            </div>
+            <div class="form-submit">
+              <button type="submit" class="btn-primary">
+                <span>Enviar Mensagem</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="22" y1="2" x2="11" y2="13"></line>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="footer-logo">URBANITY</div>
+          <p>Consultoria especializada em intermedia&ccedil;&otilde;es imobili&aacute;rias para opera&ccedil;&otilde;es de varejo, atacado, servi&ccedil;os e franquias.</p>
+        </div>
+        <div class="footer-links-group">
+          <div class="footer-col">
+            <h4>NAVEGA&Ccedil;&Atilde;O</h4>
+            <a href="#sobre">Sobre</a>
+            <a href="#segmentos">Segmentos</a>
+            <a href="#servicos">Servi&ccedil;os</a>
+            <a href="#contato">Contato</a>
+          </div>
+          <div class="footer-col">
+            <h4>SEGMENTOS</h4>
+            <a href="#segmentos">Shopping Centers</a>
+            <a href="#segmentos">Strip Malls</a>
+            <a href="#segmentos">Aeroportos</a>
+            <a href="#segmentos">Mixed-Use</a>
+          </div>
+          <div class="footer-col">
+            <h4>CONTATO</h4>
+            <a href="mailto:contato@urbanity.com.br">contato@urbanity.com.br</a>
+            <a href="tel:+5511999999999">(11) 99999-9999</a>
+            <a href="#">S&atilde;o Paulo, SP</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Urbanity. Todos os direitos reservados.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Instagram">
+            <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="#" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WhatsApp Float Button -->
+  <a href="https://wa.me/5511999999999?text=Ol%C3%A1%2C%20gostaria%20de%20saber%20mais%20sobre%20os%20servi%C3%A7os%20da%20Urbanity." class="whatsapp-float" target="_blank" rel="noopener" aria-label="WhatsApp">
+    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+
+  <!-- JavaScript -->
+  <script>
+    // ═══════════════════════════════════════════
+    // CUSTOM CURSOR
+    // ═══════════════════════════════════════════
+    const cursorDot = document.getElementById('cursorDot');
+    const cursorRing = document.getElementById('cursorRing');
+
+    if (window.matchMedia('(hover: hover)').matches && cursorDot && cursorRing) {
+      let mouseX = 0, mouseY = 0;
+      let ringX = 0, ringY = 0;
+
+      document.addEventListener('mousemove', (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        cursorDot.style.left = mouseX + 'px';
+        cursorDot.style.top = mouseY + 'px';
+      });
+
+      function animateRing() {
+        ringX += (mouseX - ringX) * 0.15;
+        ringY += (mouseY - ringY) * 0.15;
+        cursorRing.style.left = ringX + 'px';
+        cursorRing.style.top = ringY + 'px';
+        requestAnimationFrame(animateRing);
+      }
+      animateRing();
+
+      const hoverTargets = document.querySelectorAll('a, button, .segment-card, .service-card, .about-feature');
+      hoverTargets.forEach(el => {
+        el.addEventListener('mouseenter', () => cursorRing.classList.add('hover'));
+        el.addEventListener('mouseleave', () => cursorRing.classList.remove('hover'));
+      });
+    }
+
+    // ═══════════════════════════════════════════
+    // NAVIGATION SCROLL
+    // ═══════════════════════════════════════════
+    const nav = document.getElementById('nav');
+    let lastScroll = 0;
+
+    window.addEventListener('scroll', () => {
+      const currentScroll = window.pageYOffset;
+      if (currentScroll > 80) {
+        nav.classList.add('scrolled');
+      } else {
+        nav.classList.remove('scrolled');
+      }
+      lastScroll = currentScroll;
+    });
+
+    // ═══════════════════════════════════════════
+    // MOBILE MENU
+    // ═══════════════════════════════════════════
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    hamburger.addEventListener('click', () => {
+      mobileMenu.classList.toggle('active');
+      const spans = hamburger.querySelectorAll('span');
+      if (mobileMenu.classList.contains('active')) {
+        spans[0].style.transform = 'rotate(45deg) translate(5px, 4px)';
+        spans[1].style.opacity = '0';
+        spans[2].style.transform = 'rotate(-45deg) translate(5px, -4px)';
+      } else {
+        spans[0].style.transform = '';
+        spans[1].style.opacity = '';
+        spans[2].style.transform = '';
+      }
+    });
+
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.remove('active');
+        const spans = hamburger.querySelectorAll('span');
+        spans[0].style.transform = '';
+        spans[1].style.opacity = '';
+        spans[2].style.transform = '';
+      });
+    });
+
+    // ═══════════════════════════════════════════
+    // SCROLL REVEAL
+    // ═══════════════════════════════════════════
+    const revealElements = document.querySelectorAll('.reveal');
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    });
+
+    revealElements.forEach(el => revealObserver.observe(el));
+
+    // ═══════════════════════════════════════════
+    // COUNTER ANIMATION
+    // ═══════════════════════════════════════════
+    const counters = document.querySelectorAll('.counter');
+
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const counter = entry.target;
+          const target = parseInt(counter.getAttribute('data-target'));
+          const duration = 2000;
+          const start = performance.now();
+
+          function easeOutQuart(t) {
+            return 1 - Math.pow(1 - t, 4);
+          }
+
+          function updateCounter(now) {
+            const elapsed = now - start;
+            const progress = Math.min(elapsed / duration, 1);
+            const current = Math.round(easeOutQuart(progress) * target);
+            counter.textContent = current;
+            if (progress < 1) {
+              requestAnimationFrame(updateCounter);
+            }
+          }
+
+          requestAnimationFrame(updateCounter);
+          counterObserver.unobserve(counter);
+        }
+      });
+    }, { threshold: 0.5 });
+
+    counters.forEach(c => counterObserver.observe(c));
+
+    // ═══════════════════════════════════════════
+    // PHONE MASK
+    // ═══════════════════════════════════════════
+    const phoneInput = document.getElementById('telefone');
+    if (phoneInput) {
+      phoneInput.addEventListener('input', function(e) {
+        let value = e.target.value.replace(/\D/g, '');
+        if (value.length > 11) value = value.slice(0, 11);
+        if (value.length > 6) {
+          value = `(${value.slice(0,2)}) ${value.slice(2,7)}-${value.slice(7)}`;
+        } else if (value.length > 2) {
+          value = `(${value.slice(0,2)}) ${value.slice(2)}`;
+        } else if (value.length > 0) {
+          value = `(${value}`;
+        }
+        e.target.value = value;
+      });
+    }
+
+    // ═══════════════════════════════════════════
+    // FORM SUBMISSION
+    // ═══════════════════════════════════════════
+    const contactForm = document.getElementById('contactForm');
+    if (contactForm) {
+      contactForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const btn = this.querySelector('.btn-primary span');
+        const originalText = btn.textContent;
+        btn.textContent = 'Mensagem Enviada!';
+        btn.closest('.btn-primary').style.background = '#25D366';
+        setTimeout(() => {
+          btn.textContent = originalText;
+          btn.closest('.btn-primary').style.background = '';
+          this.reset();
+        }, 3000);
+      });
+    }
+
+    // ═══════════════════════════════════════════
+    // SMOOTH SCROLL FOR ANCHOR LINKS
+    // ═══════════════════════════════════════════
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
